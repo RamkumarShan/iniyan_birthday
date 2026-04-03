@@ -1,0 +1,733 @@
+<!-- GitHub Pages ready -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniyan's First Birthday 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --mint:    #b8f0e0;
+      --mint2:   #d4f7ee;
+      --blush:   #ffd6e0;
+      --blush2:  #ffe8ef;
+      --gold:    #f5c842;
+      --gold2:   #fde68a;
+      --ivory:   #fffdf6;
+      --bark:    #7c5c3e;
+      --text:    #4a3728;
+      --soft:    #8f7b6e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── CONFETTI CANVAS ─── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ─── FLOATING ELEMENTS ─── */
+    .floaties {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floaty {
+      position: absolute;
+      font-size: 2rem;
+      animation: float-up linear infinite;
+      opacity: 0;
+    }
+    @keyframes float-up {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem 4rem;
+      background:
+        radial-gradient(ellipse at 20% 30%, #ffe0ec88 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 10%, #b8f0e066 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, #fde68a55 0%, transparent 50%),
+        var(--ivory);
+      z-index: 1;
+    }
+
+    /* leaf border top */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--mint) 0px, var(--mint) 18px,
+        var(--blush) 18px, var(--blush) 36px,
+        var(--gold) 36px, var(--gold) 54px
+      );
+      border-radius: 0 0 6px 6px;
+    }
+
+    .crown-badge {
+      font-size: 4rem;
+      animation: bounce-soft 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px #f5c84266);
+      margin-bottom: 0.25rem;
+    }
+    @keyframes bounce-soft {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .invited-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--bark);
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px #f5c84255;
+      opacity: 0;
+      animation: slide-up 0.7s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(3.2rem, 14vw, 7.5rem);
+      line-height: 1.05;
+      color: var(--bark);
+      text-shadow: 3px 4px 0 #f5c84288, 6px 8px 0 #ffd6e044;
+      opacity: 0;
+      animation: slide-up 0.8s 0.4s forwards;
+    }
+
+    .hero-turning {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 600;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      color: var(--soft);
+      margin: 0.3rem 0 0.6rem;
+      opacity: 0;
+      animation: slide-up 0.7s 0.6s forwards;
+    }
+
+    .one-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(90px, 20vw, 130px);
+      height: clamp(90px, 20vw, 130px);
+      background: conic-gradient(var(--blush), var(--gold2), var(--mint), var(--blush));
+      border-radius: 50%;
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.8rem, 9vw, 5rem);
+      color: var(--bark);
+      box-shadow: 0 6px 28px #f5c84244, inset 0 2px 8px #fff8;
+      margin: 0.8rem auto 0.6rem;
+      animation: spin-slow 12s linear infinite, slide-up 0.9s 0.8s forwards;
+      opacity: 0;
+    }
+    @keyframes spin-slow {
+      to { filter: hue-rotate(40deg); }
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      color: var(--soft);
+      max-width: 460px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: slide-up 0.7s 1s forwards;
+      margin-top: 0.5rem;
+    }
+
+    /* ─── SHARED ANIMATIONS ─── */
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 1.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      color: var(--bark);
+      text-align: center;
+      margin-bottom: 1.6rem;
+    }
+
+    /* ─── DETAILS CARD ─── */
+    .details-card {
+      background: #fff;
+      border: 2.5px solid var(--mint);
+      border-radius: 28px;
+      padding: 2rem 2rem 1.8rem;
+      box-shadow: 0 8px 32px #b8f0e044, 0 2px 8px #0001;
+      display: grid;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .details-card.visible { opacity: 1; transform: translateY(0); }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--ivory), #fff);
+      border: 1.5px solid #f0e8d8;
+    }
+    .detail-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .detail-text { flex: 1; }
+    .detail-label {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 2px;
+    }
+    .detail-value {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* ─── COUNTDOWN ─── */
+    .countdown-wrap {
+      background: linear-gradient(135deg, var(--blush2), var(--mint2));
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 2px solid #f0d4dc;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .countdown-wrap.visible { opacity: 1; transform: translateY(0); }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+    .cd-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1rem 1.2rem 0.7rem;
+      min-width: 72px;
+      box-shadow: 0 4px 14px #ffd6e044;
+      border: 2px solid var(--blush);
+    }
+    .cd-number {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 6vw, 2.8rem);
+      color: var(--bark);
+      line-height: 1;
+    }
+    .cd-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-top: 4px;
+    }
+    .cd-over {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem;
+      color: var(--bark);
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    /* ─── RSVP ─── */
+    .rsvp-wrap {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .rsvp-wrap.visible { opacity: 1; transform: translateY(0); }
+
+    .rsvp-message {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--soft);
+      max-width: 420px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px #25d36644;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px #25d36666;
+    }
+    .wa-btn svg { width: 24px; height: 24px; flex-shrink: 0; }
+
+    /* ─── POLAROID PHOTO ─── */
+    .photo-section {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .polaroid-wrap {
+      opacity: 0;
+      transform: rotate(-2.5deg) translateY(30px);
+      transition: opacity 0.8s, transform 0.8s cubic-bezier(.22,.68,0,1.4);
+      filter: drop-shadow(0 12px 32px #b8a08855);
+    }
+    .polaroid-wrap.visible {
+      opacity: 1;
+      transform: rotate(-2.5deg) translateY(0);
+    }
+    .polaroid-wrap:hover {
+      transform: rotate(0deg) scale(1.03) translateY(-4px);
+      filter: drop-shadow(0 20px 40px #b8a08877);
+      transition: transform 0.4s cubic-bezier(.22,.68,0,1.2), filter 0.4s;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 52px;
+      border-radius: 4px;
+      max-width: 300px;
+      width: 80vw;
+      box-shadow:
+        0 2px 0 #e8ddd0,
+        0 4px 0 #ddd0c4,
+        inset 0 0 0 1px #f0e8e0;
+    }
+
+    .polaroid-img-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 100%; /* square */
+      background: linear-gradient(135deg, var(--mint2) 0%, var(--blush2) 50%, var(--gold2) 100%);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .polaroid-img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 2px;
+      display: block;
+    }
+
+    /* Placeholder shown when src is missing/broken */
+    .polaroid-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--soft);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 1rem;
+      pointer-events: none;
+    }
+    .polaroid-placeholder .ph-icon { font-size: 2.8rem; }
+    .polaroid-placeholder code {
+      font-size: 0.7rem;
+      background: #fff8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--bark);
+      word-break: break-all;
+    }
+
+    .polaroid-caption {
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.05rem;
+      color: var(--bark);
+      margin-top: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 60px;
+      height: 28px;
+      background: #fde68a99;
+      border-radius: 3px;
+      box-shadow: 0 1px 4px #0001;
+      pointer-events: none;
+    }
+
+    /* ─── DIVIDER ─── */
+    .paw-divider {
+      text-align: center;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.5rem;
+      margin: 0.5rem 0;
+      opacity: 0.7;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      background:
+        radial-gradient(ellipse at 50% 0%, #fde68a33 0%, transparent 60%),
+        var(--ivory);
+      border-top: 2px dashed #f0e0cc;
+    }
+    footer::before {
+      content: '';
+      display: block;
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0px, var(--gold) 18px,
+        var(--blush) 18px, var(--blush) 36px,
+        var(--mint) 36px, var(--mint) 54px
+      );
+      border-radius: 6px 6px 0 0;
+      margin-bottom: 1.5rem;
+    }
+    .footer-emoji { font-size: 2rem; margin-bottom: 0.4rem; }
+    .footer-text {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--soft);
+    }
+    .footer-names {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.4rem;
+      color: var(--bark);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      .details-card { padding: 1.4rem 1.2rem; }
+      .cd-box { min-width: 60px; padding: 0.8rem 0.9rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating emojis background -->
+<div class="floaties" id="floaties"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="crown-badge">👑</div>
+  <div class="invited-tag">✨ You're Invited ✨</div>
+  <h1 class="hero-name">Magizh Iniyan</h1>
+  <p class="hero-turning">is turning</p>
+  <div class="one-badge">1</div>
+  <p class="hero-tagline">
+    Join us as we celebrate one year of joy,<br>laughter, and love! 🌿🎈
+  </p>
+</section>
+
+<!-- ═══ DETAILS ═══ -->
+<section class="section">
+  <h2 class="section-title">🗺️ The Adventure Details</h2>
+  <div class="details-card scroll-reveal">
+    <div class="detail-row">
+      <div class="detail-icon">📅</div>
+      <div class="detail-text">
+        <div class="detail-label">Date</div>
+        <div class="detail-value">Thursday, 9th April 2026</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">⏰</div>
+      <div class="detail-text">
+        <div class="detail-label">Time</div>
+        <div class="detail-value">5:00 PM onwards</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">📍</div>
+      <div class="detail-text">
+        <div class="detail-label">Venue</div>
+        <div class="detail-value">Iniyan's House<br>Kovilampakkam, Chennai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="paw-divider">🐾 🌿 🐾 🌿 🐾</div>
+
+<!-- ═══ PHOTO ═══ -->
+<!--
+  ⚠️  REPLACE THE PHOTO:
+  Set src below to your image file name, e.g.:
+    src="aarav.jpg"          ← file in the same folder as index.html
+    src="photos/aarav.jpg"   ← file inside a subfolder
+  Commit the image alongside index.html in your GitHub repo.
+-->
+<section class="photo-section">
+  <div class="polaroid-wrap scroll-reveal">
+    <div class="polaroid" style="position:relative;">
+      <div class="polaroid-tape"></div>
+      <div class="polaroid-img-wrap">
+        <!-- 👇 Replace YOUR_PHOTO.jpg with your actual file name -->
+        <img
+          id="baby-photo"
+          src="iniyan_harry.jpeg"
+          alt="Magizh Iniyan's cute photo"
+          onerror="this.style.display='none';document.getElementById('ph').style.display='flex';"
+        />
+        <div class="polaroid-placeholder" id="ph" style="display:none;">
+          <span class="ph-icon">📸</span>
+          <span>Add your photo here</span>
+          <code>src="YOUR_PHOTO.jpg"</code>
+        </div>
+      </div>
+      <div class="polaroid-caption">Our little explorer 🌿</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTDOWN ═══ -->
+<section class="section">
+  <h2 class="section-title">⏳ Counting Down!</h2>
+  <div class="countdown-wrap scroll-reveal" id="countdown-wrap">
+    <div id="cd-inner">
+      <div class="countdown-grid">
+        <div class="cd-box"><div class="cd-number" id="cd-days">--</div><div class="cd-label">Days</div></div>
+        <div class="cd-box"><div class="cd-number" id="cd-hours">--</div><div class="cd-label">Hours</div></div>
+        <div class="cd-box"><div class="cd-number" id="cd-mins">--</div><div class="cd-label">Mins</div></div>
+        <div class="cd-box"><div class="cd-number" id="cd-secs">--</div><div class="cd-label">Secs</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="paw-divider">🎀 🌟 🎀 🌟 🎀</div>
+
+<!-- ═══ RSVP ═══ -->
+<section class="section">
+  <h2 class="section-title">💌</h2>
+  <div class="rsvp-wrap scroll-reveal">
+    <p class="rsvp-message">
+      We'd love to see you there! 🥳<br>
+      <!-- Kindly let us know if you can make it by <strong>10th June 2025</strong>. -->
+    </p>
+    <!-- <a class="wa-btn" href="https://wa.me/919999999999" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2C8.268 2 2 8.268 2 16c0 2.482.676 4.807 1.852 6.797L2 30l7.41-1.826A13.92 13.92 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm6.832 19.547c-.29.815-1.68 1.562-2.32 1.616-.601.051-1.167.253-3.933-.82-3.318-1.28-5.453-4.662-5.617-4.88-.162-.218-1.325-1.764-1.325-3.364 0-1.6.836-2.385 1.133-2.712.298-.326.65-.408.866-.408l.623.012c.2.008.47-.075.736.563.29.683.985 2.363 1.07 2.534.086.172.143.373.028.6-.115.227-.172.37-.343.57-.171.2-.36.447-.512.6-.172.171-.35.357-.15.7.2.343.888 1.465 1.908 2.373 1.31 1.168 2.414 1.529 2.757 1.701.343.172.543.144.743-.086.2-.23.858-1.002 1.087-1.346.229-.343.457-.286.771-.172.314.115 2.002.943 2.344 1.115.343.172.572.257.657.4.085.143.085.829-.205 1.644z"/>
+      </svg>
+      RSVP on WhatsApp
+    </a> -->
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-emoji">🦁💛🌿</div>
+  <div class="footer-text">With all our love,</div>
+  <div class="footer-names">Ramkumar & Shivaranjani</div>
+  <div class="footer-names">Magizh Mithran & Magizh Nila</div>
+  <div class="footer-names">Keerthi Adhini</div>
+</footer>
+
+<script>
+  // ── FLOATING EMOJIS ──────────────────────────────────────────
+  const floatEmojis = ['🌿','🎈','🌟','🎀','🦁','🐾','🍃','✨','🌸','🎊'];
+  const container = document.getElementById('floaties');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'floaty';
+    el.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (1.2 + Math.random() * 1.6) + 'rem';
+    const dur = 8 + Math.random() * 14;
+    const delay = -Math.random() * dur;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = delay + 's';
+    container.appendChild(el);
+  }
+
+  // ── CONFETTI BURST on load ────────────────────────────────────
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const colors = ['#f5c842','#ffd6e0','#b8f0e0','#ff9eb5','#fff176','#a8e6cf','#ffd3b6'];
+  let pieces = [];
+
+  function spawnBurst(n) {
+    for (let i = 0; i < n; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height * 0.5,
+        w: 6 + Math.random() * 8,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: -2 - Math.random() * 4,
+        rot: Math.random() * 360,
+        rotV: (Math.random() - 0.5) * 8,
+        life: 1,
+        decay: 0.008 + Math.random() * 0.006
+      });
+    }
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces = pieces.filter(p => p.life > 0);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.12;
+      p.vx *= 0.99;
+      p.rot += p.rotV;
+      p.life -= p.decay;
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    requestAnimationFrame(animateConfetti);
+  }
+
+  spawnBurst(120);
+  animateConfetti();
+  setTimeout(() => spawnBurst(80), 1200);
+
+  // ── SCROLL REVEAL ─────────────────────────────────────────────
+  const reveals = document.querySelectorAll('.scroll-reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => obs.observe(r));
+
+  // ── COUNTDOWN ────────────────────────────────────────────────
+  // ⚠️ EDIT THIS DATE (YYYY, MM-1, DD, HH, MM, SS) — month is 0-indexed
+  const PARTY_DATE = new Date(2025, 5, 15, 17, 0, 0); // June 15 2025, 5 PM
+
+  function updateCD() {
+    const now = new Date();
+    const diff = PARTY_DATE - now;
+    if (diff <= 0) {
+      document.getElementById('cd-inner').innerHTML =
+        '<div class="cd-over">🎉 The party is ON! See you there! 🎉</div>';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('cd-days').textContent  = pad(d);
+    document.getElementById('cd-hours').textContent = pad(h);
+    document.getElementById('cd-mins').textContent  = pad(m);
+    document.getElementById('cd-secs').textContent  = pad(s);
+  }
+  updateCD();
+  setInterval(updateCD, 1000);
+</script>
+</body>
+</html>
